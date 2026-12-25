@@ -1,34 +1,59 @@
-# BKAV Token Doctor
+# 🩺 BKAV Token Doctor
 
-Script nhỏ cho máy có cài BkavCA Token: xem log có phình ăn hết ổ đĩa không, và hẹn kiểm tra hằng tuần.
+**Phòng khám tư cho file log bị béo phì.** Khám miễn phí, không kê đơn, không bán thực phẩm chức năng.
 
 > Công cụ cộng đồng, **không chính thức**, không liên quan tới Bkav.
 
-**Chỉ đọc** với phần mềm BkavCA: không xoá, không sửa, không tắt, không đụng chữ ký số. Không cần quyền admin, không kết nối mạng, không có file `.exe`. Toàn bộ mã nằm trong một file `.ps1`, cứ mở ra đọc.
+Tool này bắt mạch coi log của BkavCA Token có đang âm thầm ăn hết ổ đĩa của bạn không, và tái khám mỗi sáng thứ Hai. **Chỉ đọc**: không xoá, không sửa, không tắt gì của BkavCA, không đụng chữ ký số. Không cần quyền admin, không kết nối mạng, không có file `.exe`. Toàn bộ mã nằm trong một file `.ps1`, cứ mở ra đọc.
 
-## Vì sao có
+## Bệnh án
 
-Một sáng đẹp trời, ổ C 1,8 TB báo **còn 11 GB** 🙃 Nhờ mấy anh em AI (Claude Code) đi dò xem ai ăn hết chỗ, thì giữa đám nghi phạm lòi ra một file log **10,9 GB** của BkavCA Token Manager.
+Sáng 25/12, người ta mở quà Giáng sinh, tui mở máy thấy ổ C 1,8 TB **còn 11 GB** 🎁
 
-![Biểu đồ số lượt ghi log mỗi ngày](docs/log-phinh.png)
+Nghi phạm đầu tiên: mấy bộ game. Nghi phạm thứ hai: Docker. Hai ông này đúng là béo thật, nhưng béo có lý do.
 
-Mở ra coi thì hơn 182 triệu lượt ghi, gần như chỉ lặp đúng 2 câu:
+Rồi anh em AI lôi ra một file `.txt`. Một file **text**. Nặng **10,9 GB**.
+
+Hồi hộp mở ra, tưởng bí kíp thất truyền. Bên trong là:
 
 ```
   [INFO]    Removed!!!
   [INFO]    removed WaitForSlotEventBkavCAv2S
+  [INFO]    Removed!!!
+  [INFO]    removed WaitForSlotEventBkavCAv2S
+  [INFO]    Removed!!!
+  ...
 ```
 
-Dọn xong thì AI viết luôn cái tool này, để anh em xài token khỏi bị như tui.
+...và cứ thế **hơn 182 triệu lượt**. Ba dấu chấm than, lần nào cũng đủ ba. Báo "Removed" nhiệt tình vậy mà ổ đĩa không thấy trống thêm miếng nào.
 
-Nói cho công bằng: đây là quan sát trên **một máy** Windows 11, bản 2.8.0.32. Tui chưa biết chắc nguyên nhân, máy bạn có thể không bị. Tui không thấy dấu hiệu mã độc, Windows Defender quét cũng sạch. Đừng vì vậy mà gỡ phần mềm bạn đang cần để ký số.
+![Biểu đồ số lượt ghi log mỗi ngày](docs/log-phinh.png)
 
-## Chạy thật trông vầy
+Đỉnh cao phong độ là ngày 14/12: **14,1 triệu lượt ghi trong một ngày**, tính ra hơn 160 lượt mỗi giây. Tui đi làm chưa bao giờ chăm được như vậy.
+
+**Nói nghiêm túc 10 giây:** đây là quan sát trên **một máy** Windows 11, bản 2.8.0.32. Tui chưa biết chắc nguyên nhân, máy bạn có thể không bị. Tui không thấy dấu hiệu mã độc, Windows Defender quét cũng sạch. Đừng vì vậy mà gỡ phần mềm bạn đang cần để ký số, tới hạn nộp thuế là hết cười.
+
+## Sau điều trị
 
 ![Cửa sổ kết quả sau khi đã dọn log](docs/chay-that.png)
 
-Ảnh chụp trên chính máy đó, sau khi đã dọn log. Tool **phát hiện và nhắc**, còn dọn thì bạn tự làm theo hướng dẫn bên dưới.
-## Dùng
+File 10,9 GB đã về vườn, file log to nhất còn lại chỉ 4,4 MB. Giảm cân kiểu này phòng gym nào cũng xin số.
+
+## Hậu trường (ảnh chụp thật từ khung chat)
+
+Tool, ảnh và cả cái README này do **Claude Code chạy Opus 5.6** làm, còn tui phụ trách khâu khó nhất: ngồi chê.
+
+![Ảnh chat: chê README chưa hài](docs/chat-1-che-readme.png)
+
+Làm xong nó còn tự khai lỗi, rồi dặn tui đi khoe cho đúng chuyên môn:
+
+![Ảnh chat: tool bắt bệnh chứ không chữa bệnh](docs/chat-2-bat-benh.png)
+
+Lời kết của chủ nhà:
+
+![Ảnh chat: nhờ anh em Claude và Opus 5.6](docs/chat-3-loi-ket.png)
+
+## Đi khám
 
 Tải về, giải nén vào một thư mục cố định rồi bấm đúp:
 
@@ -44,10 +69,10 @@ Mặc định cảnh báo khi log quá 200 MB. Đổi ngưỡng: `.\BkavTokenDoc
 
 Các file `.bat` gọi PowerShell với `-ExecutionPolicy Bypass` để chạy được script tải từ mạng. Tuỳ chọn này chỉ áp dụng cho lần chạy đó, không đổi cài đặt của máy.
 
-## Log bị phình thì sao
+## Khám ra bệnh rồi, chữa sao?
 
 1. Đừng làm lúc đang ký số. Thoát BkavCA Token Manager.
 2. Mở thư mục mà tool báo, tự xem rồi xoá đúng file log đó. Windows báo file đang được dùng thì khởi động lại máy rồi thử lại.
 3. Báo hãng để được sửa gốc. Log có thể chứa **mã số thuế và số seri token**, đừng đăng công khai.
 
-Giấy phép MIT.
+Giấy phép MIT: xài thoải mái, chia sẻ thoải mái. Ổ đĩa ai nấy giữ. 🫡
